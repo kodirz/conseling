@@ -171,4 +171,54 @@ class AuthService {
       return false;
     }
   }
+
+  // Change Password
+  Future<Map<String, dynamic>> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    try {
+      final user = _auth.currentUser;
+      if (user == null) {
+        return {
+          'success': false,
+          'message': 'User tidak ditemukan. Silakan login ulang.',
+        };
+      }
+
+      // Re-authenticate user dengan password lama
+      final credential = EmailAuthProvider.credential(
+        email: user.email!,
+        password: currentPassword,
+      );
+      
+      await user.reauthenticateWithCredential(credential);
+
+      // Update password
+      await user.updatePassword(newPassword);
+
+      return {
+        'success': true,
+        'message': 'Password berhasil diubah!',
+      };
+    } on FirebaseAuthException catch (e) {
+      String message = '';
+      switch (e.code) {
+        case 'wrong-password':
+          message = 'Password lama salah.';
+          break;
+        case 'weak-password':
+          message = 'Password baru terlalu lemah. Gunakan minimal 6 karakter.';
+          break;
+        case 'requires-recent-login':
+          message = 'Sesi Anda telah berakhir. Silakan login ulang.';
+          break;
+        default:
+          message = 'Terjadi kesalahan: ${e.message}';
+      }
+      return {'success': false, 'message': message};
+    } catch (e) {
+      return {'success': false, 'message': 'Terjadi kesalahan: $e'};
+    }
+  }
 }

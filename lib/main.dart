@@ -2,6 +2,7 @@
 // ✅ MAIN.DART YANG SUDAH DIPERBAIKI LENGKAP
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'dart:ui';
 
 // Firebase imports
@@ -13,6 +14,7 @@ import 'package:provider/provider.dart';
 
 // Services
 import 'services/auth_service.dart';
+import 'services/language_service.dart';
 
 // Import screens
 import 'screens/splash_screen.dart';
@@ -59,11 +61,39 @@ class SereneApp extends StatelessWidget {
         Provider<AuthService>(
           create: (_) => AuthService(),
         ),
+        // ✅ Provide LanguageService ke seluruh app
+        ChangeNotifierProvider<LanguageService>(
+          create: (_) => LanguageService(),
+        ),
       ],
-      child: MaterialApp(
-        title: 'Serene',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
+      child: Consumer<LanguageService>(
+        builder: (context, languageService, child) {
+          return MaterialApp(
+            title: 'Serene',
+            debugShowCheckedModeBanner: false,
+            locale: languageService.currentLocale,
+            supportedLocales: const [
+              Locale('id'), // Bahasa Indonesia (tanpa country code untuk kompatibilitas)
+              Locale('en', 'US'),
+            ],
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            localeResolutionCallback: (locale, supportedLocales) {
+              // Jika locale yang diminta tidak didukung, gunakan en_US sebagai fallback
+              if (locale != null) {
+                for (var supportedLocale in supportedLocales) {
+                  if (supportedLocale.languageCode == locale.languageCode) {
+                    return supportedLocale;
+                  }
+                }
+              }
+              // Fallback ke en_US jika locale tidak didukung
+              return const Locale('en', 'US');
+            },
+            theme: ThemeData(
           primarySwatch: Colors.green,
           scaffoldBackgroundColor: const Color(0xFFE8E8E8), 
           fontFamily: 'Roboto',
@@ -107,6 +137,8 @@ class SereneApp extends StatelessWidget {
           return MediaQuery(
             data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
             child: child!,
+          );
+        },
           );
         },
       ),

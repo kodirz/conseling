@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'ai_chat_screen.dart';
+// import 'ai_chat_screen.dart';
 import 'ai_sensor_screen.dart'; // TAMBAHAN BARU
 import 'doctor_list_screen.dart';
 
@@ -101,49 +101,8 @@ class _CounselingScreenState extends State<CounselingScreen> with SingleTickerPr
                   },
                 ),
 
-                const SizedBox(height: 20),
 
-                // Divider
-                Center(
-                  child: Text(
-                    'ATAU',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black.withOpacity(0.4),
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                ),
 
-                const SizedBox(height: 20),
-                // ======= AKHIR TAMBAHAN BARU =======
-
-                // AI Assistant Card (sudah ada sebelumnya)
-                _buildExactCard(
-                  context,
-                  backgroundColor: const Color(0xFFD4E8E1),
-                  iconBackgroundColor: const Color(0xFF5A8C73),
-                  icon: Icons.psychology_rounded,
-                  title: 'Chat dengan AI Assistant',
-                  subtitle: 'Siap bantuin untuk Dukungan Emosional',
-                  description: 'Mulailah bercerita bapak lagi, Assiten AI kami siap mendengar dan memberikan informasi untuk membantu Anda.',
-                  features: [
-                    ['Tersedia Kapan Saja (24/7)', null],
-                    ['Layanan Instan', null],
-                    ['Kerahasiaan Terjamin', null],
-                  ],
-                  buttonText: 'Mulai Bicara dengan AI',
-                  buttonColor: const Color(0xFF2D5F4C),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const AIChatScreen(),
-                      ),
-                    );
-                  },
-                ),
 
                 const SizedBox(height: 20),
 
